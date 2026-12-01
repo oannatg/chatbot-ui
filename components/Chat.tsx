@@ -18,7 +18,7 @@ export default function Chat({
 
   return (
     <div className="flex flex-col min-h-0 flex-1 bg-background">
-      <div className="flex flex-col flex-1 min-h-0 w-full md:w-5xl mx-auto">
+      <div className="flex flex-col flex-1 min-h-0 w-full max-w-5xl mx-auto">
         {isEmpty ? (
           <div className="flex flex-1 justify-center items-center">
             <div className="relative w-full">
@@ -28,7 +28,7 @@ export default function Chat({
           </div>
         ) : (
           <div className="flex flex-col flex-1 min-h-0">
-            <div className="flex-1 overflow-y-auto p-8">
+            <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
               <MessageList messages={messages} isLoading={isLoading} />
             </div>
             <div className="px-8 pb-6 pt-2">

@@ -37,22 +37,24 @@ export default function Sidebar({
     conversations.map((c) => c.title),
   );
   return (
-    <div className="h-full w-64 bg-sidebar p-3 space-y-4 border-r border-sidebar-border">
-      <div className="md:flex items-center justify-between">
+    <div className="flex flex-col h-full w-64 bg-sidebar p-3 gap-4 border-r border-sidebar-border">
+      <div className="shrink-0 md:flex items-center justify-between">
         <h2 className="text-lg font-semibold px-2.5 mb-3 md:mb-0">AskAI</h2>
-          <Button
-            className="cursor-pointer bg-blue-600 hover:bg-blue-700 hover:text-white text-white pr-4.5 mr-2 ml-2.5 md:ml-0"
-            variant="outline"
-            size="default"
-            onClick={onNewChat}
-          >
-            <Plus strokeWidth="2.5" className="w-4 h-4 -ml-0.5" />
-            New Chat
-          </Button>
+        <Button
+          className="cursor-pointer bg-blue-600 hover:bg-blue-700 hover:text-white text-white pr-4.5 mr-2 ml-2.5 md:ml-0"
+          variant="outline"
+          size="default"
+          onClick={onNewChat}
+        >
+          <Plus strokeWidth="2.5" className="w-4 h-4 -ml-0.5" />
+          New Chat
+        </Button>
       </div>
-      <div>
-        <h2 className="text-lg font-semibold px-2.5 mb-3">Conversations</h2>
-        <ul>
+      <div className="flex flex-col flex-1 min-h-0">
+        <h2 className="shrink-0 text-lg font-semibold px-2.5 mb-3">
+          Conversations
+        </h2>
+        <ul className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
           {conversations.length ? (
             conversations.toReversed().map((conversation) => (
               <li key={conversation.id}>

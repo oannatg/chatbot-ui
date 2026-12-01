@@ -198,9 +198,14 @@ export default function ChatApp() {
   );
 
   return (
-    <main className="relative flex h-screen">
+    <main className="relative flex h-dvh">
       <div
-        className={`${isSidebarOpen ? "block" : "hidden"} absolute z-20 top-0 bottom-0 md:static md:block`}
+        className={`
+        ${isSidebarOpen ? "block" : "hidden"}
+        absolute inset-y-0 left-0 z-20
+        rounded-r-2xl overflow-hidden shadow-xl
+        md:static md:block md:rounded-none md:shadow-none
+    `}
       >
         <Sidebar
           onNewChat={handleNewChat}
@@ -211,10 +216,12 @@ export default function ChatApp() {
         />
         <div className="absolute top-3 right-4 md:hidden">
           <Button
+            size="icon"
+            className="size-10 rounded-full bg-neutral-200 text-foreground hover:bg-neutral-300"
             aria-label="Close sidebar"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <X />
+            <X strokeWidth={2.5} className="size-4" />
           </Button>
         </div>
       </div>
@@ -225,9 +232,14 @@ export default function ChatApp() {
         />
       )}
       <div className="flex flex-col flex-1 min-w-0">
-        <div className="md:hidden">
-          <Button onClick={() => setIsSidebarOpen((prev) => !prev)}>
-            <Menu strokeWidth="2.5" className="w-4 h-4 -ml-0.5" />
+        <div className="md:hidden shrink-0 pl-4 pt-4">
+          <Button
+            size="icon"
+            className="size-10 rounded-full bg-neutral-200 text-foreground hover:bg-neutral-300"
+            aria-label="Open sidebar"
+            onClick={() => setIsSidebarOpen(true)}
+          >
+            <Menu strokeWidth={2.5} className="size-4" />
           </Button>
         </div>
         <Chat
