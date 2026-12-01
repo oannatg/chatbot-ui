@@ -217,11 +217,11 @@ export default function ChatApp() {
         <div className="absolute top-3 right-4 md:hidden">
           <Button
             size="icon"
-            className="size-10 rounded-full bg-neutral-200 text-foreground hover:bg-neutral-300"
+            className="size-11 rounded-full bg-neutral-200 text-foreground hover:bg-neutral-300"
             aria-label="Close sidebar"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <X strokeWidth={2.5} className="size-4" />
+            <X strokeWidth={2.5} className="size-5" />
           </Button>
         </div>
       </div>
@@ -235,11 +235,11 @@ export default function ChatApp() {
         <div className="md:hidden shrink-0 pl-4 pt-4">
           <Button
             size="icon"
-            className="size-10 rounded-full bg-neutral-200 text-foreground hover:bg-neutral-300"
+            className="size-11 rounded-full bg-neutral-200 text-foreground hover:bg-neutral-300"
             aria-label="Open sidebar"
             onClick={() => setIsSidebarOpen(true)}
           >
-            <Menu strokeWidth={2.5} className="size-4" />
+            <Menu strokeWidth={2.5} className="size-5" />
           </Button>
         </div>
         <Chat
