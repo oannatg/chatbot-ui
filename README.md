@@ -2,6 +2,10 @@
 
 A responsive, full-stack AI chatbot built with Next.js, TypeScript, and the OpenAI API. The application provides a conversational interface with persistent chat history, multiple conversations, and server-side safeguards designed to reduce API abuse and control usage costs.
 
+## Live Demo
+
+[Try AskAI](https://chatbot-ui-eight-red.vercel.app/)
+
 ## Features
 
 ### Chat Experience
